@@ -1,1 +1,0 @@
-This page is about Generation mode which generates dataset for training neural network.
