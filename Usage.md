@@ -1,3 +1,7 @@
+- [Startup](#startup)
+- [Settings](#settings-file)
+- [Important notes](#important-notes)
+
 ### Startup
 
 After starting the built project, small black window of Unity application should appear. It will show info regarding configuration file `config.yaml`. Follow instructions on the screen. Simulation is now running and clients can connect.  Make sure that in `config.yaml` mode is equal to `simulation`
