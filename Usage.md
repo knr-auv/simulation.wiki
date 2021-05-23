@@ -24,6 +24,5 @@ important config options:
 ### Important notes
 
 - JSON must use `"` character, not `'`.
-- Video request packet `0x69` is only 1 byte long
 - Data length is in little endian
-- Not all packets data is JSON (string), some have binary data
+- Not all packets data are JSON (string), some have binary data
