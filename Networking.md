@@ -11,14 +11,6 @@ All packets are `TCP/IP`. Data length is equal to 0 when packet doesn't have dat
 | ----------- | ----------- | -------------------- | ---- | 
 | 1 byte      | 1 byte      | 4 bytes              | n bytes |
 
-### Video stream
-
-Client send request packet and server responds with JPG encoded video frame. Size of the image is in range of `15...650KB`.
-
-| Byte | Abbreviation | Description |
-| ---- | ------------ | ----------- |
-| `0x69` | GET_VID | Request video frame |
-
 ### Simulation control
 
 This channel is responsible for controlling simulation: steering the robot, recording data etc. Not all packets include data so see [packets structure](#packets-structure). All data is in JSON format. All packets types are listed in the table below.
@@ -44,12 +36,15 @@ Packet type bytes are groped by activity they are connected with:
 | `0xC1` | [ACK](#ack) | Acknowledgement |  |  | Yes
 | `0xC2` | [GET_ORIEN](#get_orien) | Get Okon’s orientation |  | `{pos, rot}` | Yes
 | `0xC3` | [SET_ORIEN](#set_orien) | Set Okon’s orientation |	`{pos, rot}` |  | Yes
+| `0xC4` | [RST_SIM](#rst_sim) | Reset simulation |  |  | Yes
+| `0xC5` | [PING](#ping) | Send ping to server |	`{timestamp, ping}` | `{timestamp, ping}` | Yes
+| `0xC6` | [GET_CPS](#get_cps) | Requests checkpoints state |	 | `[{id,reached},...]` | Yes
+| `0xC7` | [HIT_NGZ](#hit_ngz) | Transmits when Okon hits NGZ |	 | `{id}` | Yes
+| `0xC8` | [HIT_FZ](#hit_fz) | Transmits when Okon hits FZ |	 | `{id}` | Yes
 | `0xD0` | [REC_STRT](#REC_STRT) | Start recording pos. and dir. | | *Verification?*
 | `0xD1` | [REC_ST](#REC_ST) | Stop recording | | |
 | `0xD2` | [REC_RST](#_RST) | Reset and clear recording | | |
 | `0xD3` | [GET_REC](#GET_REC) | Get recorded data | | *Array of pos and dir*
-| `0xC5` | [PING](#ping) | Send ping to server |	`{timestamp, ping}` | `{timestamp, ping}` | Yes
-| `0xC4` | [KILL](#KILL) | Kill the simulation |	| |
 
 ---
 
@@ -138,14 +133,46 @@ JSON structure:
 
 Example request `{"rot":{"x":0.0,"y":0.0,"z":0.0},"pos":{"x":1.0900000095367432,"y":-0.89980505108833314,"z":-2.7100000381469728}}`
 
+#### RST_SIM
+
+Packet restart mission by randomizing Okons orientation and reseting all checkpoints.
+
 #### PING
 
-Packet allow to measure ping between client and simulation. Client sends only own *timestamp* (UNIX time stamp milliseconds) leaving *ping* equal to 0. Server responses with *timestamp* (also UNIX milliseconds) of received packet and value of the ping.  
+Packet allows to measure ping between client and simulation. Client sends only own *timestamp* (UNIX time stamp milliseconds) leaving *ping* equal to 0. Server responses with *timestamp* (also UNIX milliseconds) of received packet and value of the ping.  
 JSON structure:
 - timestamp
 - ping
 
 Example response `{"timestamp":637156806029701490,"ping":11}`
+
+#### GET_CPS
+
+Packet allows to retrive all checkpoints state.
+JSON structure:  
+- Array
+    - Object
+      - id
+      - reached
+    - ...
+
+Example response `[{"id":"chk1","reached":true},{"id":"chk2","reached":false}]`
+
+#### HIT_NGZ
+
+Packet send to all clients when Okon swims into No Go Zone.
+JSON structure:
+- id
+
+Example response `{"id":"NGZ1"}`
+
+#### HIT_FZ
+
+Packet send to all clients when Okon swims into Finish Zone.
+JSON structure:
+- id
+
+Example response `{"id":"FZ1"}`
 
 #### SET_SIM
 
