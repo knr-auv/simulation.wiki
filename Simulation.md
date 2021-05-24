@@ -14,28 +14,13 @@ Physics in Unity by default is accurate enough for games. For this simulation ac
 
 #### Thrusters
 
-Thrusters in simulation have approximated thrust based on [producer charts](https://bluerobotics.com/store/thrusters/t100-t200-thrusters/t200-thruster/). Thrust is approximated with this equation  
-`ax^3 + bx^2 + cx^2 + d`  
-where parameters are the solution of  
-```
-a*1100^3 + b*1100^2 + c*1100 + d = 4.5
-a*1472^3 + b*1472^2 + c*1472 + d = 0
-a*1528^3 + b*1528^2 + c*1528 + d = 0
-a*1852^3 + b*1852^2 + c*1852 + d = 5.02
+Thrusters in simulation have approximated thrust based on [producer charts](https://bluerobotics.com/store/thrusters/t100-t200-thrusters/t200-thruster/). Thrust is approximated with two quadratic equations.
+`ax^2 + bx + c`  
 
-a = 1.66352902e-8f
-b = -0.00003994119f
-c = 0.00752234546f
-d = 22.4126993334f
 ```
-
-The final function to set the force of the thruster:   
-```cs
-float f(float fill) {
-	float x = Map(fill, -1f, 1f, 1100f, 1900f);
-	if(fill > 0) return Mathf.Max(0f, a*x*x*x + b*x*x + c*x + d);
-	else return -Mathf.Max(0f, a*x*x*x + b*x*x + c*x + d);
-}
+x is motor fill {1100 < x < 1900}
+          / x^2 * -0.0000180414 + x * 0.0591933468 - 48.035 {x < 1472}
+thrust(x) \ x^2 * 0.0000281376 - x * 0.0799177935 + 56.449759077 {x > 1528}
 ```
 
 #### Fluid dynamics
