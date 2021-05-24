@@ -1,4 +1,6 @@
-Welcome to the AUV Simulation 2 wiki!  
+Welcome to the AUV Virtual Environment 2.0 wiki!  
+  
+  
 **Wiki is still in development**
 
 ***
