@@ -21,6 +21,8 @@ important config options:
   - `videoFeedQuality` JPG quality of video feed
   - `videoFeedScale`base `1280x720px` scaled of video feed
 
+[More info about config file](https://github.com/knr-auv/simulation/wiki/Configuration-file)
+
 ### Important notes
 
 - JSON must use `"` character, not `'`.
