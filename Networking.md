@@ -41,6 +41,7 @@ Packet type bytes are groped by activity they are connected with:
 | `0xC6` | [GET_CPS](#get_cps) | Requests checkpoints state |	 | `[{id,reached},...]` | Yes
 | `0xC7` | [HIT_NGZ](#hit_ngz) | Transmits when Okon hits NGZ |	 | `{id}` | Yes
 | `0xC8` | [HIT_FZ](#hit_fz) | Transmits when Okon hits FZ |	 | `{id}` | Yes
+| `0xC9` | [CHK_AP](#chk_ap) | Checks actionpoint state | `{id}` |  `{active}` | Yes
 | `0xD0` | [REC_STRT](#REC_STRT) | Start recording pos. and dir. | | *Verification?*
 | `0xD1` | [REC_ST](#REC_ST) | Stop recording | | |
 | `0xD2` | [REC_RST](#_RST) | Reset and clear recording | | |
@@ -173,6 +174,15 @@ JSON structure:
 - id
 
 Example response `{"id":"FZ1"}`
+
+#### CHK_AP
+
+Packet allows to checks if Okon is in a given actionpoint.
+JSON structure:
+- active
+
+Example request `{"id":"AP1"}`  
+Example response `{"active":"true"}`
 
 #### SET_SIM
 
