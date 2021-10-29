@@ -29,9 +29,9 @@ Packet type bytes are groped by activity they are connected with:
 | `0xA0` | [SET_MTR](#set_mtr) | Sets motor power | ```{FL, FR, ML, MR, B}``` |  | Yes
 | `0xA1` | [ARM_MTR](#ARM_MTR) | Arms motors |  |  | 
 | `0xA2` | [DISARM_MTR](#DISARM_MTR) | Disarms motors |  |  | 
-| `0xA3` | [SET_CONTROL_MODE](#SET_CONTROL_MODE) | Sets control mode | `{mode}` |  | 
-| `0xA4` | [SET_ROT](#SET_ROT) | Sets target rotation | `{rot}` |  | 
-| `0xA5` | [SET_ROT_SPEED](#SET_ROT_SPEED) | Sets target angular speeds | `{speed}` |  | 
+| `0xA3` | [SET_CONTROL_MODE](#SET_CONTROL_MODE) | Sets control mode | `mode` |  | 
+| `0xA4` | [SET_ACRO](#SET_ACRO) | Sets Acro mode values | `{rot_speed, vel}` |  | 
+| `0xA5` | [SET_STABLE](#SET_STABLE) | Sets Stable mode values | `{rot, vel}` |  | 
 | `0xB0` | [GET_SENS](#get_sens) | Gets sensors read outs	|  | `{accel, gyro, baro}` | Yes
 | `0xB1` | [GET_DEPTH](#GET_DEPTH) | Requests depth texture |	 | `{depth}` | Yes
 | `0xB2` | [GET_DEPTH_BYTES](#GET_DEPTH_BYTES) | Requests depth texture |	 | `binary data` | Yes
@@ -64,6 +64,51 @@ JSON structure:
 - B
 
 Example request`{"FL":0.1,"FR":-1.0,"ML":0.1,"MR":0.0,"B":0.008}`
+
+#### ARM_MTR
+
+Packet arms motors. Without being armed, motors will not spin.
+
+#### DISARM_MTR
+
+Packet disarms motors. Without being armed, motors will not spin.
+
+#### SET_CONTROL_MODE
+
+Packet sets robots control mode:
+  - `stable` - robot will keep set rotation
+  - `acro` - robot will keep set rotation speed
+  - `manual` - robot will not correct its rotation
+
+#### SET_ACRO
+
+Packet sets desired rotation speed and velocity in local coordinate system.   
+JSON structure:  
+- rot_speed
+  - x
+  - y
+  - z
+- vel
+  - x
+  - y
+  - z
+
+Example request`{"rot_speed":{"x":0,"y":0,"z":0},"vel":{"x":0,"y":0,"z":0}}`
+
+#### SET_STABLE
+
+Packet sets desired rotation and velocity in local coordinate system.   
+JSON structure:  
+- rot
+  - x
+  - y
+  - z
+- vel
+  - x
+  - y
+  - z
+
+Example request`{"rot":{"x":0,"y":0,"z":0},"vel":{"x":0,"y":0,"z":0}}`
 
 #### GET_SENS
 
