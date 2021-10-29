@@ -26,26 +26,30 @@ Packet type bytes are groped by activity they are connected with:
 
 | Byte | Abbreviation | Description | JSON from client | JSON from server | Working |
 | ---- | ------------ | ------------| ---------------- | ---------------- | ------- | 
-| `0xA0` | [SET_MTR](#set_mtr) | Set motor power | ```{FL, FR, ML, MR, B}``` |  | Yes
-| `0xA1` | [ARM_MTR](#ARM_MTR) | Arm motors |  |  | 
-| `0xB0` | [GET_SENS](#get_sens)	| Get sensors read outs	|  | `{accel, gyro, baro}` | Yes
+| `0xA0` | [SET_MTR](#set_mtr) | Sets motor power | ```{FL, FR, ML, MR, B}``` |  | Yes
+| `0xA1` | [ARM_MTR](#ARM_MTR) | Arms motors |  |  | 
+| `0xA2` | [DISARM_MTR](#DISARM_MTR) | Disarms motors |  |  | 
+| `0xA3` | [SET_CONTROL_MODE](#SET_CONTROL_MODE) | Sets control mode | `{mode}` |  | 
+| `0xA4` | [SET_ROT](#SET_ROT) | Sets target rotation | `{rot}` |  | 
+| `0xA5` | [SET_ROT_SPEED](#SET_ROT_SPEED) | Sets target angular speeds | `{speed}` |  | 
+| `0xB0` | [GET_SENS](#get_sens) | Gets sensors read outs	|  | `{accel, gyro, baro}` | Yes
 | `0xB1` | [GET_DEPTH](#GET_DEPTH) | Requests depth texture |	 | `{depth}` | Yes
 | `0xB2` | [GET_DEPTH_BYTES](#GET_DEPTH_BYTES) | Requests depth texture |	 | `binary data` | Yes
 | `0xB3` | [GET_VIDEO_BYTES](#GET_VIDEO_BYTES) | Requests video frame |	 | `binary data` | Yes
-| `0xC0` | [SET_SIM](#set_sim) | Set simulation options | `{quality}` |	 |
+| `0xC0` | [SET_SIM](#set_sim) | Sets simulation options | `{quality}` |	 |
 | `0xC1` | [ACK](#ack) | Acknowledgement |  |  | Yes
-| `0xC2` | [GET_ORIEN](#get_orien) | Get Okon’s orientation |  | `{pos, rot}` | Yes
-| `0xC3` | [SET_ORIEN](#set_orien) | Set Okon’s orientation |	`{pos, rot}` |  | Yes
-| `0xC4` | [RST_SIM](#rst_sim) | Reset simulation |  |  | Yes
-| `0xC5` | [PING](#ping) | Send ping to server |	`{timestamp, ping}` | `{timestamp, ping}` | Yes
+| `0xC2` | [GET_ORIEN](#get_orien) | Gets Okon’s orientation |  | `{pos, rot}` | Yes
+| `0xC3` | [SET_ORIEN](#set_orien) | Sets Okon’s orientation |	`{pos, rot}` |  | Yes
+| `0xC4` | [RST_SIM](#rst_sim) | Resets simulation |  |  | Yes
+| `0xC5` | [PING](#ping) | Sends ping to server |	`{timestamp, ping}` | `{timestamp, ping}` | Yes
 | `0xC6` | [GET_CPS](#get_cps) | Requests checkpoints state |	 | `[{id,reached},...]` | Yes
 | `0xC7` | [HIT_NGZ](#hit_ngz) | Transmits when Okon hits NGZ |	 | `{id}` | Yes
 | `0xC8` | [HIT_FZ](#hit_fz) | Transmits when Okon hits FZ |	 | `{id}` | Yes
 | `0xC9` | [CHK_AP](#chk_ap) | Checks actionpoint state | `{id}` |  `{active}` | Yes
-| `0xD0` | [REC_STRT](#REC_STRT) | Start recording pos. and dir. | | *Verification?*
-| `0xD1` | [REC_ST](#REC_ST) | Stop recording | | |
-| `0xD2` | [REC_RST](#_RST) | Reset and clear recording | | |
-| `0xD3` | [GET_REC](#GET_REC) | Get recorded data | | *Array of pos and dir*
+| `0xD0` | [REC_STRT](#REC_STRT) | Starts recording pos. and dir. | | *Verification?*
+| `0xD1` | [REC_ST](#REC_ST) | Stops recording | | |
+| `0xD2` | [REC_RST](#_RST) | Resets and clear recording | | |
+| `0xD3` | [GET_REC](#GET_REC) | Gets recorded data | | *Array of pos and dir*
 
 ---
 
