@@ -38,7 +38,7 @@ response to SET_CONTROL_MODE request without data will be the current mode.
 
 | Byte | Abbreviation | Description | JSON from client | JSON from server | Working |
 | ---- | ------------ | ------------| ---------------- | ---------------- | ------- | 
-| `0xA0` | [SET_MTR](#set_mtr) | Sets motor power | ```{FLH,FLV,BLV,BLH,FRH,FRV,BRV,BRH}``` |  | Yes
+| `0xA0` | [SET_MTR](#set_mtr) | Sets motor power | ```{FLH, FLV, BLV, BLH, FRH, FRV, BRV, BRH}``` |  | Yes
 | `0xA1` | [ARM_MTR](#ARM_MTR) | Arms motors |  |  | Yes
 | `0xA2` | [DISARM_MTR](#DISARM_MTR) | Disarms motors |  |  | Yes
 | `0xA3` | [SET_CONTROL_MODE](#SET_CONTROL_MODE) | Sets control mode | `mode` |  | Yes
