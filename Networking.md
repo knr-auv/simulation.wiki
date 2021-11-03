@@ -11,59 +11,75 @@ All packets are `TCP/IP`. Data length is equal to 0 when packet doesn't have dat
 | ----------- | ----------- | -------------------- | ---- | 
 | 1 byte      | 1 byte      | 4 bytes              | n bytes |
 
+#### Flags
+
+| Value | Abbreviation | Description | 
+| ---- | ------------ | ------------|  
+| `0` | NONE | No flags |
+| `1` | SERVER_ECHO | If client packet has this flag, server will respond with additional ACK packet |
+| `2` | DO_NOT_LOG_PACKET | Information that the packet should not be logged (for very repetitive packets like GET_SENS. Server will not log this packet in log file |
+| `128` | TEST | Test flag |
+
 ### Simulation control
 
-This channel is responsible for controlling simulation: steering the robot, recording data etc. Not all packets include data so see [packets structure](#packets-structure). All data is in JSON format. All packets types are listed in the table below.
+This channel is responsible for controlling simulation: steering the robot, recording data etc. Not all packets include data so see [packets structure](#packets-structure). All non-binary data is in ASCII JSON format. All packets types are listed in the table below.
 
-Packet type bytes are groped by activity they are connected with:
-- `0x00` to `0x9F` none 
+Packet types bytes are groped by activity they are connected with:
+- `0x00` to `0x9F` unused 
 - `0xA0` to `0xAF` **motors**
 - `0xB0` to `0xBF` **sensors**
 - `0xC0` to `0xCF` **simulation**
-- `0xD0` to `0xDF` **data** (e.g. recording robot position)
-- `0xE0` to `0xEF` none
-- `0xF0` to `0xFF` none
+- `0xD0` to `0xDF` **data** (e.g. getting object detection)
+- `0xE0` to `0xEF` unused
+- `0xF0` to `0xFF` unused
+
+If packet is send without data, server will respond with current values e.g.  
+response to SET_CONTROL_MODE request without data will be the current mode.
 
 | Byte | Abbreviation | Description | JSON from client | JSON from server | Working |
 | ---- | ------------ | ------------| ---------------- | ---------------- | ------- | 
-| `0xA0` | [SET_MTR](#set_mtr) | Sets motor power | ```{FL, FR, ML, MR, B}``` |  | Yes
-| `0xA1` | [ARM_MTR](#ARM_MTR) | Arms motors |  |  | 
-| `0xA2` | [DISARM_MTR](#DISARM_MTR) | Disarms motors |  |  | 
-| `0xA3` | [SET_CONTROL_MODE](#SET_CONTROL_MODE) | Sets control mode | `mode` |  | 
+| `0xA0` | [SET_MTR](#set_mtr) | Sets motor power | ```{FLH,FLV,BLV,BLH,FRH,FRV,BRV,BRH}``` |  | Yes
+| `0xA1` | [ARM_MTR](#ARM_MTR) | Arms motors |  |  | Yes
+| `0xA2` | [DISARM_MTR](#DISARM_MTR) | Disarms motors |  |  | Yes
+| `0xA3` | [SET_CONTROL_MODE](#SET_CONTROL_MODE) | Sets control mode | `mode` |  | Yes
 | `0xA4` | [SET_ACRO](#SET_ACRO) | Sets Acro mode values | `{rot_speed, vel}` |  | 
-| `0xA5` | [SET_STABLE](#SET_STABLE) | Sets Stable mode values | `{rot, vel}` |  | 
+| `0xA5` | [SET_STABLE](#SET_STABLE) | Sets Stable mode values | `{rot, vel, depth}` |  | Yes
+| `0xA6` | [SET_PID](#SET_PID) | Sets motors PIDs | `{roll, pitch, yaw, depth, rollSpeed, pitchSpeed, yawSpeed}` |  | Yes
 | `0xB0` | [GET_SENS](#get_sens) | Gets sensors read outs	|  | `{accel, gyro, baro}` | Yes
-| `0xB1` | [GET_DEPTH](#GET_DEPTH) | Requests depth texture |	 | `{depth}` | Yes
+| `0xB1` | [GET_DEPTH](#GET_DEPTH) | Requests depth texture |	 | `depth` | Yes
 | `0xB2` | [GET_DEPTH_BYTES](#GET_DEPTH_BYTES) | Requests depth texture |	 | `binary data` | Yes
 | `0xB3` | [GET_VIDEO_BYTES](#GET_VIDEO_BYTES) | Requests video frame |	 | `binary data` | Yes
-| `0xC0` | [SET_SIM](#set_sim) | Sets simulation options | `{quality}` |	 |
+| `0xC0` | [SET_SIM](#set_sim) | Sets simulation options | `quality` |	 |
 | `0xC1` | [ACK](#ack) | Acknowledgement |  |  | Yes
-| `0xC2` | [GET_ORIEN](#get_orien) | Gets Okon’s orientation |  | `{pos, rot}` | Yes
 | `0xC3` | [SET_ORIEN](#set_orien) | Sets Okon’s orientation |	`{pos, rot}` |  | Yes
 | `0xC4` | [RST_SIM](#rst_sim) | Resets simulation |  |  | Yes
 | `0xC5` | [PING](#ping) | Sends ping to server |	`{timestamp, ping}` | `{timestamp, ping}` | Yes
-| `0xC6` | [GET_CPS](#get_cps) | Requests checkpoints state |	 | `[{id,reached},...]` | Yes
-| `0xC7` | [HIT_NGZ](#hit_ngz) | Transmits when Okon hits NGZ |	 | `{id}` | Yes
-| `0xC8` | [HIT_FZ](#hit_fz) | Transmits when Okon hits FZ |	 | `{id}` | Yes
-| `0xC9` | [CHK_AP](#chk_ap) | Checks actionpoint state | `{id}` |  `{active}` | Yes
+| `0xC6` | [GET_CPS](#get_cps) | Requests checkpoints state |	 | `[{id,reached}, ...]` | Yes
+| `0xC7` | [HIT_NGZ](#hit_ngz) | Transmits when Okon hits NGZ |	 | `id` | Yes
+| `0xC8` | [HIT_FZ](#hit_fz) | Transmits when Okon hits FZ |	 | `id` | Yes
+| `0xC9` | [CHK_AP](#chk_ap) | Checks actionpoint state | `id` |  `active` | Yes
 | `0xD0` | [REC_STRT](#REC_STRT) | Starts recording pos. and dir. | | *Verification?*
 | `0xD1` | [REC_ST](#REC_ST) | Stops recording | | |
 | `0xD2` | [REC_RST](#_RST) | Resets and clear recording | | |
 | `0xD3` | [GET_REC](#GET_REC) | Gets recorded data | | *Array of pos and dir*
+| `0xDE` | [GET_DETE](#get_dete) | Gets object detection |  |  `[{visibleInFrame, min, max, fill, className, distance, colorPercentVisible}, ...]` | Yes
 
 ---
 
 #### SET_MTR
 
-Packet sets thrusters power and direction. `FL, FR, ML, MR, B` are abbreviations e.g. `FL` `FrontLeft` thruster. Values are in range from `-1.0f` to `1.0f`.  
+Packet sets thrusters power and direction. `FLH,FLV,BLV,BLH,FRH,FRV,BRV,BRH` are abbreviations e.g. `FLH` `FrontLeftHorizontal` thruster ([H]orizontal, [V]ertical). Values are in range from `-1.0f` to `1.0f`.  
 JSON structure:  
-- FL
-- FR
-- ML
-- MR
-- B
+- FLH
+- FLV
+- BLV
+- BLH
+- FRH
+- FRV
+- BRV
+- BRH
 
-Example request`{"FL":0.1,"FR":-1.0,"ML":0.1,"MR":0.0,"B":0.008}`
+Example request`{"FLH":0.0,"FLV":0.0,"BLV":0.0,"BLH":0.0,"FRH":0.0,"FRV":0.0,"BRV":0.0,"BRH":0.0}`
 
 #### ARM_MTR
 
@@ -107,8 +123,35 @@ JSON structure:
   - x
   - y
   - z
+- depth
 
-Example request`{"rot":{"x":0,"y":0,"z":0},"vel":{"x":0,"y":0,"z":0}}`
+Example request`{"rot":{"x":0,"y":0,"z":0},"vel":{"x":0,"y":0,"z":0},"depth":1.0}`
+
+#### SET_PID
+
+Packet sets motors PIDs. WindupCapt limits max integral value. Limit limits max PID output from -limit to limit. Variables in each PID has the same structure.   
+JSON structure:  
+- roll 
+  - p 
+  - i 
+  - d 
+  - windupCap 
+  - gain
+  - limit 
+- pitch
+  - ...
+- yaw
+  - ...
+- depth
+  - ...
+- rollSpeed
+  - ...
+- pitchSpeed
+  - ...
+- yawSpeed
+  - ...
+
+Example request `{"roll":{"p":0.4,"i":0,"d":0.03,"windupCap":1,"gain":1,"limit":0.5},"pitch":{"p":0.7,"i":0,"d":0.1,"windupCap":1,"gain":1,"limit":0.5},"yaw":{"p":0.3,"i":0,"d":0.04,"windupCap":1,"gain":1,"limit":0.5},"depth":{"p":10,"i":0,"d":4,"windupCap":1,"gain":1,"limit":0.5},"rollSpeed":{"p":0,"i":0,"d":0,"windupCap":0,"gain":0,"limit":0},"pitchSpeed":{"p":0,"i":0,"d":0,"windupCap":0,"gain":0,"limit":0},"yawSpeed":{"p":0,"i":0,"d":0,"windupCap":0,"gain":0,"limit":0}}`
 
 #### GET_SENS
 
@@ -148,25 +191,10 @@ Example response `{"depth":"BASE64_DEPTH_IMAGE_STRING"}`
 Packet requests depth map.  
 binary data containing JPG/PNG encoded image
 
-#### GET_VIDEO_BYTES
+#### GET_VIDEO_BYTES 
 
 Packet requests video frame.  
 binary data containing JPG/PNG encoded image
-
-#### GET_ORIEN
-
-Packet requests current orientation of the robot (*rotation* and *position*). *Position* values are in simulation's world coordinates.
-JSON structure:
-- rot
-    - x
-    - y
-    - z
-- pos
-    - x
-    - y
-    - z
-
-Example response `{"rot":{"x":0.0,"y":0.0,"z":0.0},"pos":{"x":-1.2400000095367432,"y":-0.19980505108833314,"z":-2.7100000381469728}}`
 
 #### SET_ORIEN
 
@@ -226,12 +254,12 @@ Example response `{"id":"FZ1"}`
 
 #### CHK_AP
 
-Packet allows to checks if Okon is in a given actionpoint.
+Packet allows to checks if Okon is in a given actionpoint. If no data in request server will respond with ids of all action points.
 JSON structure:
 - active
 
 Example request `{"id":"AP1"}`  
-Example response `{"active":"true"}`
+Example response `true`
 
 #### SET_SIM
 
@@ -242,7 +270,24 @@ JSON structure
 
 #### ACK
 
-ACK packet can help debugging networking. They are sent after each request of the client. *State* tells if last request was OK and *fps* tells last frames per second during last frame.    
+Packet checks if the connection is still working. Server sends ACK each second. If client send ACK server will respond with some dummy JSON. 
+
+#### GET_DETE
+
+Packet requests detection info. Array of **all** objects in simulation is send. Each object info will have information if it is in frame and visible. Min and max variables define bounding box around the object. Fill tells how much space on the image the bounding box uses.
 JSON structure:
-- fps
-- state
+- detected
+  - Array
+    - Object
+      - visibleInFrame
+      - min
+        - x
+        - y
+      - max
+        - x
+        - y
+      - fill
+      - className
+      - distance
+      - colorPercentVisible
+    - ...
