@@ -58,6 +58,7 @@ response to SET_CONTROL_MODE request without data will be the current mode.
 | `0xC7` | [HIT_NGZ](#hit_ngz) | Transmits when Okon hits NGZ |	 | `id` | Yes
 | `0xC8` | [HIT_FZ](#hit_fz) | Transmits when Okon hits FZ |	 | `id` | Yes
 | `0xC9` | [CHK_AP](#chk_ap) | Checks actionpoint state | `id` |  `active` | Yes
+| `0xCA` | [ERROR](#ERROR) | Informs about server side error |  |  `{info, jsonFromClient}` | Yes
 | `0xD0` | [REC_STRT](#REC_STRT) | Starts recording pos. and dir. | | *Verification?*
 | `0xD1` | [REC_ST](#REC_ST) | Stops recording | | |
 | `0xD2` | [REC_RST](#_RST) | Resets and clear recording | | |
@@ -260,6 +261,16 @@ JSON structure:
 
 Example request `{"id":"AP1"}`  
 Example response `true`
+
+#### ERROR
+
+Packet is send e.g. when client send to server unknown packet.
+
+JSON structure:
+- info
+- fromClient
+
+Example response `{"info":"Unknown dataframe type","fromClient":"someGarbage"}`
 
 #### SET_SIM
 
