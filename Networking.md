@@ -281,7 +281,7 @@ JSON structure
 
 #### ACK
 
-Packet checks if the connection is still working. Server sends ACK each second. If client send ACK server will respond with some dummy JSON. 
+Packet checks if the connection is still working. Server sends ACK each second of inactivity. If client send ACK server will respond with some dummy JSON. 
 
 #### GET_DETE
 
