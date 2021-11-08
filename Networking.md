@@ -45,10 +45,10 @@ response to [SET_CONTROL_MODE](#SET_CONTROL_MODE) request without data will be t
 | `0xA1` | [ARM_MTR](#ARM_MTR) | Arms motors |  |  | Yes
 | `0xA2` | [DISARM_MTR](#DISARM_MTR) | Disarms motors |  |  | Yes
 | `0xA3` | [SET_CONTROL_MODE](#SET_CONTROL_MODE) | Sets control mode | `mode` |  | Yes
-| `0xA4` | [SET_ACRO](#SET_ACRO) | Sets Acro mode values | `{rot_speed, vel}` |  | 
+| `0xA4` | [SET_ACRO](#SET_ACRO) | Sets Acro mode values | `{rotSpeed, vel}` |  | 
 | `0xA5` | [SET_STABLE](#SET_STABLE) | Sets Stable mode values | `{rot, vel, depth}` |  | Yes
 | `0xA6` | [SET_PID](#SET_PID) | Sets motors PIDs | `{roll, pitch, yaw, depth, rollSpeed, pitchSpeed, yawSpeed}` |  | Yes
-| `0xB0` | [GET_SENS](#get_sens) | Gets sensors read outs	|  | `{accel, gyro, baro}` | Yes
+| `0xB0` | [GET_SENS](#get_sens) | Gets sensors read outs	|  | `{rot, rotSpeed, accel, rotAccel, baro}` | Yes
 | `0xB1` | [GET_DEPTH](#GET_DEPTH) | Requests depth texture |	 | `depth` | Yes
 | `0xB2` | [GET_DEPTH_BYTES](#GET_DEPTH_BYTES) | Requests depth texture |	 | `binary data` | Yes
 | `0xB3` | [GET_VIDEO_BYTES](#GET_VIDEO_BYTES) | Requests video frame |	 | `binary data` | Yes
@@ -101,7 +101,7 @@ Packet sets robots control mode:
 
 Packet sets desired rotation speed and velocity in local coordinate system.   
 JSON structure:  
-- rot_speed
+- rotSpeed
   - x
   - y
   - z
@@ -110,7 +110,7 @@ JSON structure:
   - y
   - z
 
-Example request `{"rot_speed":{"x":0,"y":0,"z":0},"vel":{"x":0,"y":0,"z":0}}`
+Example request `{"rotSpeed":{"x":0,"y":0,"z":0},"vel":{"x":0,"y":0,"z":0}}`
 
 #### SET_STABLE
 
@@ -156,13 +156,13 @@ Example request `{"roll":{"p":0.4,"i":0,"d":0.03,"windupCap":1,"gain":1,"limit":
 
 #### GET_SENS
 
-Packet requests current values of on-board sensors (*gyroscope*, *accelerometer* and *barometer*). Values `x, y, z` for *gyroscope* are in degrees.  
+Packet requests current values of on-board sensors (*gyroscope*, *accelerometer* and *barometer*). Values `x, y, z` for `rot` are in degrees.  
 JSON structure:
-- gyro
+- rot
     - x
     - y
     - z
-- rot_speed
+- rotSpeed
     - x
     - y
     - z
@@ -170,14 +170,14 @@ JSON structure:
     - x
     - y
     - z
-- angular_accel
+- rotAccel
     - x
     - y
     - z
 - baro 
   - pressure  
 
-Example response `{"gyro":{"x":-9.81e-16,"y":180.0,"z":5.269e-7},"rot_speed":{"x":1.2e-9,"y":1.41e-11,"z":2.282e-11},"accel":{"x":4.0e-16,"y":0.084,"z":-5.37e-17},"angular_accel":{"x":6.2e-11,"y":7.024e-13,"z":1.13e-12},"baro":{"pressure":11115.315}}`
+Example response `{"rot":{"x":-9.81e-16,"y":180.0,"z":5.269e-7},"rotSpeed":{"x":1.2e-9,"y":1.41e-11,"z":2.282e-11},"accel":{"x":4.0e-16,"y":0.084,"z":-5.37e-17},"rotAccel":{"x":6.2e-11,"y":7.024e-13,"z":1.13e-12},"baro":{"pressure":11115.315}}`
 
 #### GET_DEPTH
 
