@@ -63,13 +63,13 @@ response to [SET_CONTROL_MODE](#SET_CONTROL_MODE) request without data will be t
 | `0xC9` | [CHK_AP](#chk_ap) | Checks actionpoint state | `id` |  `active` | Yes
 | `0xCA` | [ERROR](#ERROR) | Informs about server side error |  |  `{info, jsonFromClient}` | Yes
 | `0xDE` | [GET_DETE](#get_dete) | Gets object detection |  |  `[{visibleInFrame, min, max, fill, className, distance, colorPercentVisible}, ...]` | Yes
-| `0xFF` | [0xFF](#0xff) | Breaks connection |  |  | Yes
+| `0xFF` | [0xFF](#0xff) | Illegal packet. Breaks connection |  |  | Yes
 
 ---
 
 #### SET_MTR
 
-Packet sets thrusters power and direction. `FLH,FLV,BLV,BLH,FRH,FRV,BRV,BRH` are abbreviations e.g. `FLH` `FrontLeftHorizontal` thruster ([H]orizontal, [V]ertical). Values are in range from `-1.0f` to `1.0f`.  
+Packet sets thrusters power and direction. `FLH, FLV, BLV, BLH, FRH, FRV, BRV, BRH` are abbreviations e.g. `FLH` `FrontLeftHorizontal` thruster ([H]orizontal, [V]ertical). Values are in range from `-1.0f` to `1.0f`.  
 JSON structure:  
 - FLH
 - FLV
