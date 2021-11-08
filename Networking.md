@@ -33,8 +33,11 @@ Packet types bytes are groped by activity they are connected with:
 - `0xE0` to `0xEF` unused
 - `0xF0` to `0xFF` unused
 
+
+If packet is `GET_*` client cannot change the parameter.  
+If packet is `SET_*` client can request the current value (with data length equals to zero) apart from changing it.  
 If packet is send without data, server will respond with current values e.g.  
-response to SET_CONTROL_MODE request without data will be the current mode.
+response to [SET_CONTROL_MODE](#SET_CONTROL_MODE) request without data will be the current mode.  
 
 | Byte | Abbreviation | Description | JSON from client | JSON from server | Working |
 | ---- | ------------ | ------------| ---------------- | ---------------- | ------- | 
@@ -59,10 +62,6 @@ response to SET_CONTROL_MODE request without data will be the current mode.
 | `0xC8` | [HIT_FZ](#hit_fz) | Transmits when Okon hits FZ |	 | `id` | Yes
 | `0xC9` | [CHK_AP](#chk_ap) | Checks actionpoint state | `id` |  `active` | Yes
 | `0xCA` | [ERROR](#ERROR) | Informs about server side error |  |  `{info, jsonFromClient}` | Yes
-| `0xD0` | [REC_STRT](#REC_STRT) | Starts recording pos. and dir. | | *Verification?*
-| `0xD1` | [REC_ST](#REC_ST) | Stops recording | | |
-| `0xD2` | [REC_RST](#_RST) | Resets and clear recording | | |
-| `0xD3` | [GET_REC](#GET_REC) | Gets recorded data | | *Array of pos and dir*
 | `0xDE` | [GET_DETE](#get_dete) | Gets object detection |  |  `[{visibleInFrame, min, max, fill, className, distance, colorPercentVisible}, ...]` | Yes
 
 ---
@@ -80,7 +79,7 @@ JSON structure:
 - BRV
 - BRH
 
-Example request`{"FLH":0.0,"FLV":0.0,"BLV":0.0,"BLH":0.0,"FRH":0.0,"FRV":0.0,"BRV":0.0,"BRH":0.0}`
+Example request `{"FLH":0.0,"FLV":0.0,"BLV":0.0,"BLH":0.0,"FRH":0.0,"FRV":0.0,"BRV":0.0,"BRH":0.0}`
 
 #### ARM_MTR
 
@@ -110,7 +109,7 @@ JSON structure:
   - y
   - z
 
-Example request`{"rot_speed":{"x":0,"y":0,"z":0},"vel":{"x":0,"y":0,"z":0}}`
+Example request `{"rot_speed":{"x":0,"y":0,"z":0},"vel":{"x":0,"y":0,"z":0}}`
 
 #### SET_STABLE
 
@@ -126,7 +125,7 @@ JSON structure:
   - z
 - depth
 
-Example request`{"rot":{"x":0,"y":0,"z":0},"vel":{"x":0,"y":0,"z":0},"depth":1.0}`
+Example request `{"rot":{"x":0,"y":0,"z":0},"vel":{"x":0,"y":0,"z":0},"depth":1.0}`
 
 #### SET_PID
 
@@ -196,6 +195,17 @@ binary data containing JPG/PNG encoded image
 
 Packet requests video frame.  
 binary data containing JPG/PNG encoded image
+
+#### SET_SIM
+
+This packet allows to set the compression level of the frame. Value of the *quality* is in range from `0` to `100` (see [settings file](#settings-file)).  
+JSON structure
+
+- quality	
+
+#### ACK
+
+Packet checks if the connection is still working. Server sends ACK each second of inactivity. If client send ACK server will respond with some dummy JSON. 
 
 #### SET_ORIEN
 
@@ -271,17 +281,6 @@ JSON structure:
 - fromClient
 
 Example response `{"info":"Unknown dataframe type","fromClient":"someGarbage"}`
-
-#### SET_SIM
-
-This packet allows to set the compression level of the frame. Value of the *quality* is in range from `0` to `100` (see [settings file](#settings-file)).  
-JSON structure
-
-- quality	
-
-#### ACK
-
-Packet checks if the connection is still working. Server sends ACK each second of inactivity. If client send ACK server will respond with some dummy JSON. 
 
 #### GET_DETE
 
