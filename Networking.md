@@ -63,6 +63,7 @@ response to [SET_CONTROL_MODE](#SET_CONTROL_MODE) request without data will be t
 | `0xC9` | [CHK_AP](#chk_ap) | Checks actionpoint state | `id` |  `active` | Yes
 | `0xCA` | [ERROR](#ERROR) | Informs about server side error |  |  `{info, jsonFromClient}` | Yes
 | `0xDE` | [GET_DETE](#get_dete) | Gets object detection |  |  `[{visibleInFrame, min, max, fill, className, distance, colorPercentVisible}, ...]` | Yes
+| `0xFF` | [0xFF](#0xff) | Breaks connection |  |  | Yes
 
 ---
 
@@ -224,16 +225,11 @@ Example request `{"rot":{"x":0.0,"y":0.0,"z":0.0},"pos":{"x":1.0900000095367432,
 
 #### RST_SIM
 
-Packet restart mission by randomizing Okons orientation and reseting all checkpoints.
+Packet restart mission by randomizing Okons orientation and reseting all checkpoints. Packet is broadcasted to all connected clients.
 
 #### PING
 
-Packet allows to measure ping between client and simulation. Client sends only own *timestamp* (UNIX time stamp milliseconds) leaving *ping* equal to 0. Server responses with *timestamp* (also UNIX milliseconds) of received packet and value of the ping.  
-JSON structure:
-- timestamp
-- ping
-
-Example response `{"timestamp":637156806029701490,"ping":11}`
+Packet allows to measure ping between client and simulation. Server sends back the exact copy of clients packet.
 
 #### GET_CPS
 
@@ -274,13 +270,13 @@ Example response `true`
 
 #### ERROR
 
-Packet is send e.g. when client send to server unknown packet.
+Packet is send e.g. when client sends to server unknown packet.
 
 JSON structure:
 - info
 - fromClient
 
-Example response `{"info":"Unknown dataframe type","fromClient":"someGarbage"}`
+Example response `{"info":"Unknown dataframe type","fromClient":"someGarbageFromClient"}`
 
 #### GET_DETE
 
@@ -301,3 +297,7 @@ JSON structure:
       - distance
       - colorPercentVisible
     - ...
+
+#### 0xFF
+
+If client sends this packet type, server will close the connection. Do not send this packet type.
