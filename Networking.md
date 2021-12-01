@@ -198,7 +198,7 @@ binary data containing JPG/PNG encoded image
 Packet requests video frame.  
 binary data containing JPG/PNG encoded image
 
-#### GET_DEPTH
+#### GET_VIDEO
 
 Packet requests video frame.
 JSON structure:
