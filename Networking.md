@@ -183,8 +183,6 @@ Example response `{"rot":{"x":-9.81e-16,"y":180.0,"z":5.269e-7},"rotSpeed":{"x":
 #### GET_DEPTH
 
 Packet requests depth map.
-JSON structure:
-- depth
 
 Example response `BASE64_DEPTH_IMAGE_STRING`
 
@@ -201,8 +199,6 @@ binary data containing JPG/PNG encoded image
 #### GET_VIDEO
 
 Packet requests video frame.
-JSON structure:
-- frame
 
 Example response `BASE64_VIDEO_FRAME_STRING`
 
