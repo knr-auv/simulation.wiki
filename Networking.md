@@ -52,6 +52,7 @@ response to [SET_CONTROL_MODE](#SET_CONTROL_MODE) request without data will be t
 | `0xB1` | [GET_DEPTH](#GET_DEPTH) | Requests depth texture |	 | `depth` | Yes
 | `0xB2` | [GET_DEPTH_BYTES](#GET_DEPTH_BYTES) | Requests depth texture |	 | `binary data` | Yes
 | `0xB3` | [GET_VIDEO_BYTES](#GET_VIDEO_BYTES) | Requests video frame |	 | `binary data` | Yes
+| `0xB4` | [GET_VIDEO](#GET_VIDEO) | Requests video frame |	 | `frame` | 
 | `0xC0` | [SET_SIM](#set_sim) | Sets simulation options | `quality` |	 |
 | `0xC1` | [ACK](#ack) | Acknowledgement |  |  | Yes
 | `0xC3` | [SET_ORIEN](#set_orien) | Sets Okon’s orientation |	`{pos, rot}` |  | Yes
@@ -196,6 +197,12 @@ binary data containing JPG/PNG encoded image
 
 Packet requests video frame.  
 binary data containing JPG/PNG encoded image
+
+#### GET_DEPTH
+
+Packet requests video frame.
+JSON structure:
+- frame
 
 #### SET_SIM
 
