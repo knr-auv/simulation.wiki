@@ -186,7 +186,7 @@ Packet requests depth map.
 JSON structure:
 - depth
 
-Example response `{"depth":"BASE64_DEPTH_IMAGE_STRING"}`
+Example response `BASE64_DEPTH_IMAGE_STRING`
 
 #### GET_DEPTH_BYTES
 
@@ -203,6 +203,8 @@ binary data containing JPG/PNG encoded image
 Packet requests video frame.
 JSON structure:
 - frame
+
+Example response `BASE64_VIDEO_FRAME_STRING`
 
 #### SET_SIM
 
