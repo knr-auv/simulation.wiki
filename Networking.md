@@ -285,7 +285,6 @@ Example response `{"info":"Unknown dataframe type","fromClient":"someGarbageFrom
 
 Packet requests detection info. Array of **all** objects in simulation is send. Each object info will have information if it is in frame and visible. Min and max variables define bounding box around the object. Fill tells how much space on the image the bounding box uses.
 JSON structure:
-- detected
   - Array
     - Object
       - visibleInFrame
