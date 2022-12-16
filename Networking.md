@@ -251,10 +251,8 @@ Example response `[{"id":"chk1","reached":true},{"id":"chk2","reached":false}]`
 #### HIT_NGZ
 
 Packet send to all clients when Okon swims into No Go Zone.
-JSON structure:
-- id
 
-Example response `{"id":"NGZ1"}`
+Example response `"NGZ1"`
 
 #### HIT_FZ
 
